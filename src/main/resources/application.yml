@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ragchat}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect   # ✅ Hibernate 6 compatible
+        format_sql: true
+        show_sql: false
+        jdbc:
+          lob:
+            non_contextual_creation: true
+    open-in-view: false
+
+app:
+  api-key: ${API_KEY:changeme}
+  rate:
+    requests-per-minute: ${RATE_REQUESTS_PER_MINUTE:100}
+
+logging:
+  level:
+    root: INFO
